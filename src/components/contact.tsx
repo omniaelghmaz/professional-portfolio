@@ -1,14 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import {
-  Download,
-  Globe,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Phone,
-} from "lucide-react";
+import { Download, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { profile } from "@/data/profile";
 import { getWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE } from "@/lib/whatsapp";
 import { SectionHeading } from "@/components/section-heading";
@@ -33,12 +26,6 @@ const contactItems = [
     label: "Location",
     value: profile.contact.location,
     href: undefined,
-  },
-  {
-    icon: Globe,
-    label: "LinkedIn",
-    value: "Professional Profile",
-    href: profile.contact.linkedin,
   },
 ] as const;
 
@@ -74,7 +61,9 @@ export function Contact() {
               </a>
               <a
                 href={profile.contact.cvUrl}
-                download
+                download={profile.contact.cvFileName}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Download CV"
                 className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
               >
@@ -83,7 +72,7 @@ export function Contact() {
               </a>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {contactItems.map((item) => {
                 const Icon = item.icon;
                 const content = (
@@ -110,12 +99,6 @@ export function Contact() {
                     <a
                       key={item.label}
                       href={item.href}
-                      target={item.label === "LinkedIn" ? "_blank" : undefined}
-                      rel={
-                        item.label === "LinkedIn"
-                          ? "noopener noreferrer"
-                          : undefined
-                      }
                       className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-gold/50 focus-visible:ring-offset-2 rounded-2xl"
                     >
                       {content}

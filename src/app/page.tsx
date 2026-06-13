@@ -5,7 +5,6 @@ import { Highlights } from "@/components/highlights";
 import { ExperienceTimeline } from "@/components/experience-timeline";
 import { Education } from "@/components/education";
 import { ClinicalInterests } from "@/components/clinical-interests";
-import { CasePortfolio } from "@/components/case-portfolio";
 import { Skills } from "@/components/skills";
 import { CareerVision } from "@/components/career-vision";
 import { Contact } from "@/components/contact";
@@ -23,7 +22,6 @@ export default function Home() {
         <ExperienceTimeline />
         <Education />
         <ClinicalInterests />
-        <CasePortfolio />
         <Skills />
         <CareerVision />
         <Contact />

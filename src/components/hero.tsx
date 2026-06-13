@@ -13,7 +13,6 @@ import { getWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE } from "@/lib/whatsapp";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { BlurredClinicalImage } from "@/components/blurred-clinical-image";
 
 export function Hero() {
   const scrollTo = (id: string) => {
@@ -23,7 +22,7 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-32"
+      className="relative overflow-hidden pt-28 pb-20 sm:pt-32 sm:pb-28 lg:pt-36 lg:pb-32"
     >
       <div
         className="pointer-events-none absolute inset-0 bg-gradient-to-br from-ivory via-ivory-warm to-nude/30"
@@ -39,7 +38,7 @@ export function Hero() {
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
@@ -53,7 +52,6 @@ export function Hero() {
                 </span>
                 Available for Professional Opportunities
               </Badge>
-              <Badge variant="outline">Case images by request only</Badge>
             </div>
 
             <h1 className="font-display text-4xl font-semibold leading-[1.1] tracking-tight text-charcoal sm:text-5xl lg:text-6xl">
@@ -75,13 +73,13 @@ export function Hero() {
               </Badge>
               <Badge variant="nude" className="px-4 py-2 text-sm">
                 <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
-                Al-Azhar University
+                Al-Azhar University · {profile.education.year}
               </Badge>
             </div>
 
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Button variant="rose" size="lg" onClick={() => scrollTo("portfolio")}>
-                View Portfolio
+              <Button variant="rose" size="lg" onClick={() => scrollTo("about")}>
+                Learn More
               </Button>
               <a
                 href={getWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE)}
@@ -90,11 +88,13 @@ export function Hero() {
                 className={cn(buttonVariants({ variant: "whatsapp", size: "lg" }))}
               >
                 <MessageCircle aria-hidden="true" />
-                Request Case Images via WhatsApp
+                Message on WhatsApp
               </a>
               <a
                 href={profile.contact.cvUrl}
-                download
+                download={profile.contact.cvFileName}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Download CV"
                 className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
               >
@@ -108,23 +108,39 @@ export function Hero() {
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
-            className="relative"
+            className="relative mx-auto w-full max-w-md lg:max-w-none"
           >
-            <BlurredClinicalImage
-              className="aspect-[4/5] w-full max-w-lg mx-auto lg:max-w-none"
-              overlayText={profile.casePortfolio.bannerOverlay}
-              variant="hero"
-            />
-            <div className="absolute -bottom-4 -left-4 hidden rounded-2xl border border-charcoal/5 bg-white/90 px-5 py-4 shadow-card backdrop-blur-sm sm:block">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-rose-gold/15">
-                  <MapPin className="h-4 w-4 text-rose-gold-dark" aria-hidden="true" />
+            <div className="rounded-3xl border border-charcoal/5 bg-gradient-to-br from-white via-nude/20 to-rose-gold/10 p-8 shadow-card sm:p-10">
+              <p className="font-display text-2xl font-medium leading-snug text-charcoal">
+                &ldquo;Precision in diagnosis. Grace in care.&rdquo;
+              </p>
+              <div className="mt-6 h-px w-12 bg-rose-gold" aria-hidden="true" />
+              <div className="mt-6 space-y-4">
+                <div className="flex items-start gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rose-gold/15">
+                    <MapPin className="h-4 w-4 text-rose-gold-dark" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <p className="text-xs uppercase tracking-wider text-charcoal/50">
+                      Based in
+                    </p>
+                    <p className="text-sm font-medium text-charcoal">
+                      {profile.contact.location}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-xs uppercase tracking-wider text-charcoal/50">
-                    Based in
-                  </p>
-                  <p className="text-sm font-medium text-charcoal">Cairo, Egypt</p>
+                <div className="flex items-start gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sage/15">
+                    <GraduationCap className="h-4 w-4 text-sage-dark" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <p className="text-xs uppercase tracking-wider text-charcoal/50">
+                      Qualification
+                    </p>
+                    <p className="text-sm font-medium text-charcoal">
+                      {profile.education.degree}
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>

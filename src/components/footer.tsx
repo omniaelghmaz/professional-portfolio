@@ -19,9 +19,7 @@ export function Footer() {
           <p className="text-sm text-ivory/50">{profile.contact.location}</p>
 
           <p className="max-w-md text-xs leading-relaxed text-ivory/40">
-            {profile.footer.tagline}. Clinical images are shared only upon
-            professional request and in accordance with medical ethics and
-            patient confidentiality.
+            {profile.footer.tagline}
           </p>
 
           <div

@@ -13,14 +13,14 @@ export const profile = {
     institution: "Faculty of Medicine, Al-Azhar University",
     degree: "MBBCh / Bachelor of Medicine and Surgery",
     location: "Egypt",
-    year: "—", // Update with graduation year
+    year: "2021",
   },
   contact: {
-    email: "contact@example.com", // Update with real email
-    phone: "+20 XXX XXX XXXX", // Update with real phone
+    email: "omniaelghmaz97@gmail.com",
+    phone: "+201271524439",
     location: "Cairo, Egypt",
-    linkedin: "https://linkedin.com/in/your-profile", // Update with real LinkedIn
-    cvUrl: "#", // Update with CV file URL or path
+    cvUrl: "/cv/dr-omnia-elghmaz-cv.pdf",
+    cvFileName: "Dr_Omnia_ElGhmaz_CV.pdf",
   },
   seo: {
     title: "Dr. Omnia Mohamed Kamel ElGhmaz | Dermatologist in Cairo",
@@ -35,7 +35,7 @@ export const profile = {
       "Al-Azhar University",
       "Cosmetic Dermatology",
     ],
-    url: "https://omnia-portfolio.vercel.app", // Update after deployment
+    url: "https://omnia-portfolio.vercel.app",
   },
   about: {
     paragraphs: [
@@ -76,9 +76,9 @@ export const profile = {
       icon: "sparkles" as const,
     },
     {
-      title: "Privacy-First Presentation",
+      title: "Professional Ethics",
       description:
-        "Ethical, confidentiality-conscious approach to case documentation and professional portfolio sharing.",
+        "Committed to medical ethics, patient confidentiality, and responsible clinical documentation.",
       icon: "shield-check" as const,
     },
   ],
@@ -111,83 +111,6 @@ export const profile = {
     "Skin rejuvenation",
     "Patient skincare education",
   ],
-  cases: [
-    {
-      id: "case-1",
-      title: "Acne-Prone Skin with Post-Inflammatory Marks",
-      concern:
-        "Recurrent acne lesions with visible post-inflammatory hyperpigmentation.",
-      approach:
-        "Clinical assessment, acne severity evaluation, skincare counseling, and staged treatment planning.",
-      treatmentDirection:
-        "Inflammation control, topical management, and patient education on consistent skincare routines.",
-      followUpFocus:
-        "Inflammation control, pigmentation improvement, relapse prevention, and patient adherence.",
-      imageStatus: "Images available upon request",
-    },
-    {
-      id: "case-2",
-      title: "Chronic Eczematous Dermatitis",
-      concern:
-        "Recurrent itchy inflammatory skin patches affecting quality of life.",
-      approach:
-        "Trigger review, barrier repair education, anti-inflammatory management, and follow-up planning.",
-      treatmentDirection:
-        "Symptom relief, flare reduction strategies, and long-term barrier support.",
-      followUpFocus:
-        "Symptom control, flare prevention, and long-term skin barrier care.",
-      imageStatus: "Images available upon request",
-    },
-    {
-      id: "case-3",
-      title: "Pigmentation and Uneven Skin Tone",
-      concern: "Facial pigmentation with cosmetic impact.",
-      approach:
-        "Clinical evaluation, sun protection counseling, topical treatment planning, and procedural consideration where suitable.",
-      treatmentDirection:
-        "Gradual tone improvement with sun protection and individualized topical care.",
-      followUpFocus:
-        "Gradual tone improvement, recurrence prevention, and safe skincare habits.",
-      imageStatus: "Images available upon request",
-    },
-    {
-      id: "case-4",
-      title: "Hair Fall and Scalp Assessment",
-      concern: "Increased hair shedding and scalp concerns.",
-      approach:
-        "History taking, scalp examination, possible contributing factor review, and individualized management planning.",
-      treatmentDirection:
-        "Targeted scalp care, contributing factor review, and monitored treatment response.",
-      followUpFocus:
-        "Shedding monitoring, scalp health, and treatment response.",
-      imageStatus: "Images available upon request",
-    },
-    {
-      id: "case-5",
-      title: "Fungal Skin Infection",
-      concern:
-        "Itchy, scaly skin lesions suggestive of superficial fungal involvement.",
-      approach:
-        "Clinical assessment, patient education, hygiene guidance, and appropriate antifungal management.",
-      treatmentDirection:
-        "Appropriate antifungal therapy with hygiene and recurrence prevention guidance.",
-      followUpFocus:
-        "Symptom resolution, recurrence prevention, and household/contact advice if relevant.",
-      imageStatus: "Images available upon request",
-    },
-    {
-      id: "case-6",
-      title: "Aesthetic Dermatology Consultation",
-      concern: "Skin texture, dullness, and early aesthetic concerns.",
-      approach:
-        "Skin analysis, realistic expectation setting, skincare planning, and discussion of suitable aesthetic options.",
-      treatmentDirection:
-        "Skincare optimization and discussion of suitable aesthetic options with safety as priority.",
-      followUpFocus:
-        "Skin quality, safety, natural-looking improvement, and maintenance planning.",
-      imageStatus: "Images available upon request",
-    },
-  ],
   clinicalSkills: [
     "Dermatological patient assessment",
     "Skin disease diagnosis",
@@ -216,17 +139,10 @@ export const profile = {
     ],
     cta: "Open to professional opportunities in dermatology clinics, hospitals, and aesthetic medical centers.",
   },
-  casePortfolio: {
-    title: "Selected Clinical Case Portfolio",
-    privacyNote:
-      "To protect patient privacy and comply with professional ethics, clinical images are not displayed publicly. Case images may be shared upon professional request via WhatsApp where appropriate and only in a privacy-conscious manner.",
-    bannerOverlay:
-      "Clinical case images available upon professional request.",
-  },
   contactNote:
-    "Professional inquiries, case image requests, and career opportunities are welcome.",
+    "Professional inquiries and career opportunities are welcome.",
   footer: {
-    tagline: "Privacy-first clinical portfolio",
+    tagline: "Professional dermatology portfolio",
   },
   navSections: [
     { id: "about", label: "About" },
@@ -234,7 +150,6 @@ export const profile = {
     { id: "experience", label: "Experience" },
     { id: "education", label: "Education" },
     { id: "interests", label: "Clinical Interests" },
-    { id: "portfolio", label: "Case Portfolio" },
     { id: "skills", label: "Skills" },
     { id: "vision", label: "Career Vision" },
     { id: "contact", label: "Contact" },
@@ -242,4 +157,3 @@ export const profile = {
 } as const;
 
 export type Profile = typeof profile;
-export type CaseStudy = (typeof profile.cases)[number];

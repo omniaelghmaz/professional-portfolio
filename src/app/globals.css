@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #faf8f5;
+  --foreground: #2d2a26;
+
+  --ivory: #faf8f5;
+  --ivory-warm: #fffbf7;
+  --charcoal: #2d2a26;
+  --rose-gold: #c4a484;
+  --rose-gold-dark: #a8896a;
+  --champagne: #d4af87;
+  --nude: #e8dfd3;
+  --nude-dark: #d4c9bb;
+  --sage: #8a9a82;
+  --sage-dark: #6b7a64;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-ivory: var(--ivory);
+  --color-ivory-warm: var(--ivory-warm);
+  --color-charcoal: var(--charcoal);
+  --color-rose-gold: var(--rose-gold);
+  --color-rose-gold-dark: var(--rose-gold-dark);
+  --color-champagne: var(--champagne);
+  --color-nude: var(--nude);
+  --color-nude-dark: var(--nude-dark);
+  --color-sage: var(--sage);
+  --color-sage-dark: var(--sage-dark);
+
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-cormorant);
+
+  --shadow-soft: 0 4px 24px -4px rgba(45, 42, 38, 0.06);
+  --shadow-card: 0 8px 40px -8px rgba(45, 42, 38, 0.1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ivory);
+  color: var(--charcoal);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.section-padding {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+@media (min-width: 640px) {
+  .section-padding {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-padding {
+    padding-top: 7rem;
+    padding-bottom: 7rem;
+  }
+}
+
+::selection {
+  background: rgba(196, 164, 132, 0.3);
+  color: var(--charcoal);
+}
+
+:focus-visible {
+  outline: 2px solid rgba(196, 164, 132, 0.5);
+  outline-offset: 2px;
 }
